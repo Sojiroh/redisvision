@@ -1,107 +1,121 @@
 # RedisVision
 
-RedisVision es una aplicacion desktop para explorar, consultar y monitorear instancias Redis desde una interfaz nativa, ligera y moderna. Esta construida con Tauri 2, React, TypeScript y Rust.
+RedisVision is a desktop application for exploring, querying, and monitoring Redis instances from a native, lightweight, and modern interface. It is built with Tauri 2, React, TypeScript, and Rust.
 
-El objetivo del proyecto es ofrecer una alternativa simple y open-source inspirada en RedisInsight, enfocada en velocidad, claridad visual y una experiencia local sin depender de servicios externos.
+The goal of the project is to provide a simple open-source alternative inspired by RedisInsight, focused on speed, visual clarity, and a fully local experience that does not depend on external services.
 
-## Caracteristicas
+## Features
 
-- Gestion de conexiones Redis locales o remotas.
-- Explorador de keys con busqueda, filtros y visualizacion por tipo.
-- Soporte para valores String, Hash, List, Set, Sorted Set, Stream y JSON.
-- CLI integrada para ejecutar comandos Redis directamente.
-- Panel de monitoreo con informacion del servidor y slowlog.
-- Aplicacion nativa multiplataforma gracias a Tauri.
-- Frontend rapido con React, Vite, Tailwind CSS y Zustand.
-- Backend Rust para comandos Redis reales y manejo de estado nativo.
+- Manage local or remote Redis connections.
+- Browse keys with search, filters, and type-aware visualization.
+- Inspect String, Hash, List, Set, Sorted Set, Stream, and JSON values.
+- Run Redis commands from the integrated CLI.
+- Monitor server information and slowlog entries.
+- Native cross-platform desktop shell powered by Tauri.
+- Fast frontend built with React, Vite, Tailwind CSS, and Zustand.
+- Rust backend for Redis commands and native connection state.
 
 ## Stack
 
-| Capa | Tecnologia |
+| Layer | Technology |
 | --- | --- |
 | Desktop | Tauri 2 |
 | Backend | Rust, Tokio, redis crate |
 | Frontend | React, TypeScript, Vite |
-| Estado | Zustand |
-| Estilos | Tailwind CSS 4, JetBrains Mono |
+| State | Zustand |
+| Styling | Tailwind CSS 4, JetBrains Mono |
 | Package manager | pnpm |
 
-## Requisitos
+## Requirements
 
-Antes de correr el proyecto necesitas tener instalado:
+Before running the project, make sure you have:
 
 - Node.js
 - pnpm
-- Rust y Cargo
-- Dependencias del sistema requeridas por Tauri para tu plataforma
-- Una instancia Redis para probar conexiones
+- Rust and Cargo
+- The system dependencies required by Tauri for your platform
+- A Redis instance for testing connections
 
-Para levantar Redis local rapidamente con Docker:
+To start a local Redis instance quickly with Docker:
 
 ```bash
 docker run --name redis-vision-dev -p 6379:6379 -d redis:7
 ```
 
-## Instalacion
+## Installation
 
 ```bash
 pnpm install
 ```
 
-## Desarrollo
+## Development
 
-Para abrir la aplicacion nativa en modo desarrollo:
+To open the native app in development mode:
 
 ```bash
 pnpm tauri dev
 ```
 
-Tauri levantara Vite automaticamente usando la configuracion de `src-tauri/tauri.conf.json`.
+Tauri starts Vite automatically using the configuration in `src-tauri/tauri.conf.json`.
 
-Si solo quieres revisar el frontend en navegador:
+To run only the frontend in a browser:
 
 ```bash
 pnpm dev
 ```
 
-Ten en cuenta que algunas funciones dependen de los comandos nativos de Tauri y pueden no funcionar fuera de la app desktop.
+Some features depend on native Tauri commands and may not work outside the desktop app.
+
+## Verification
+
+Build the frontend with TypeScript checks:
+
+```bash
+pnpm build
+```
+
+Check the Rust backend from `src-tauri/`:
+
+```bash
+cargo check
+```
 
 ## Build
 
-Para generar el ejecutable portable AppImage en Linux:
+To generate a portable Linux AppImage:
 
 ```bash
 pnpm build:executable
 ```
 
-El archivo generado queda en:
+The generated file is written to:
 
 ```text
 src-tauri/target/release/bundle/appimage/redis-vision_0.1.0_amd64.AppImage
 ```
 
-Para ejecutarlo:
+To run it:
 
 ```bash
 chmod +x src-tauri/target/release/bundle/appimage/redis-vision_0.1.0_amd64.AppImage
 ./src-tauri/target/release/bundle/appimage/redis-vision_0.1.0_amd64.AppImage
 ```
 
-El script usa `NO_STRIP=1` porque algunas distribuciones Linux modernas generan librerias con secciones ELF que la version actual de `linuxdeploy` no puede procesar al hacer `strip`.
+The script uses `NO_STRIP=1` because some modern Linux distributions generate libraries with ELF sections that the current `linuxdeploy` version cannot process while stripping binaries.
 
-Para generar todos los paquetes Linux soportados:
+To generate all supported Linux packages:
 
 ```bash
 pnpm build:linux
 ```
 
-Esto genera `deb`, `rpm` y `AppImage` en:
+This creates `deb`, `rpm`, and `AppImage` packages in:
 
 ```text
 src-tauri/target/release/bundle/
 ```
 
-Tambien hay scripts por formato:
+Format-specific scripts are also available:
 
 ```bash
 pnpm build:linux:deb
@@ -109,36 +123,36 @@ pnpm build:linux:rpm
 pnpm build:linux:appimage
 ```
 
-Para Windows y macOS, ejecuta estos comandos desde el sistema operativo correspondiente:
+For Windows and macOS, run these commands from the corresponding operating system:
 
 ```bash
 pnpm build:windows
 pnpm build:macos
 ```
 
-Tauri puede compilar la app en modo release para la plataforma actual con:
+Tauri can build the app in release mode for the current platform with:
 
 ```bash
 pnpm build:desktop
 ```
 
-Nota: no es realista generar instaladores nativos confiables para Linux, Windows y macOS desde una sola maquina local. Para publicar multiplataforma, lo recomendable es usar CI con runners separados para Linux, Windows y macOS.
+Reliable native installers for Linux, Windows, and macOS are usually best produced in CI with separate runners for each operating system.
 
-Para compilar solo el binario release sin empaquetar:
+To compile only the release binary without bundling:
 
 ```bash
 pnpm tauri build --no-bundle
 ```
 
-El binario queda en:
+The binary is written to:
 
 ```text
 src-tauri/target/release/redis-vision
 ```
 
-## Configuracion de conexion
+## Connection Defaults
 
-Para una instancia Redis local por defecto:
+For a default local Redis instance:
 
 ```text
 Host: 127.0.0.1
@@ -147,39 +161,49 @@ DB: 0
 TLS: false
 ```
 
-## Estructura del proyecto
+## Project Structure
 
 ```text
 redis-vision/
-|-- src/                    # Frontend React
-|   |-- components/         # Vistas y componentes de UI
-|   |-- lib/                # Wrappers y utilidades
-|   |-- stores/             # Estado global con Zustand
-|   `-- styles/             # Estilos globales
-|-- src-tauri/              # Aplicacion Tauri y backend Rust
+|-- src/                    # React frontend
+|   |-- components/         # UI views and components
+|   |-- lib/                # Tauri wrappers and utilities
+|   |-- stores/             # Global Zustand state
+|   `-- styles/             # Global styles
+|-- src-tauri/              # Tauri app and Rust backend
 |   |-- src/
-|   |   |-- commands/       # Comandos invocados desde el frontend
-|   |   |-- models.rs       # Modelos serializables
-|   |   `-- state.rs        # Estado de conexiones Redis
-|   `-- tauri.conf.json     # Configuracion de Tauri
-|-- PLAN.md                 # Plan tecnico del proyecto
+|   |   |-- commands/       # Commands invoked from the frontend
+|   |   |-- models.rs       # Serializable models
+|   |   `-- state.rs        # Redis connection state
+|   `-- tauri.conf.json     # Tauri configuration
+|-- PLAN.md                 # Supplemental technical plan
 |-- package.json
-`-- README.md
+|-- README.md               # English README
+`-- README.md.es            # Spanish README
 ```
 
-## Scripts utiles
+## Useful Scripts
 
 ```bash
-pnpm dev                 # Levanta Vite
-pnpm tauri dev           # Corre la app desktop en desarrollo
-pnpm build               # Compila el frontend
-pnpm build:executable    # Genera AppImage Linux
-pnpm build:linux         # Genera deb, rpm y AppImage
-pnpm build:windows       # Genera instaladores Windows desde Windows
-pnpm build:macos         # Genera app y dmg desde macOS
-pnpm tauri build         # Build Tauri completo segun configuracion
+pnpm dev                 # Start Vite
+pnpm tauri dev           # Run the desktop app in development mode
+pnpm build               # Type-check and build the frontend
+pnpm build:desktop       # Build the Tauri app for the current platform
+pnpm build:executable    # Generate a Linux AppImage
+pnpm build:linux         # Generate deb, rpm, and AppImage packages
+pnpm build:windows       # Generate Windows installers from Windows
+pnpm build:macos         # Generate app and dmg packages from macOS
+pnpm tauri build         # Full Tauri build using the current configuration
 ```
 
-## Estado
+## Notes
 
-RedisVision esta en desarrollo activo. La base del proyecto ya incluye el scaffold Tauri + React, comandos Rust para Redis, vistas principales y empaquetado local.
+- Redis key discovery uses `SCAN` rather than production `KEYS` calls.
+- Frontend Redis operations go through Tauri invoke wrappers in `src/lib/tauri.ts`.
+- Saved connection configs are persisted locally through `tauri-plugin-store`.
+- The shared connection model includes a `tls` flag, but the current Rust connection builder uses TCP only.
+- The integrated CLI splits commands on whitespace, so quoted Redis arguments are not preserved yet.
+
+## Status
+
+RedisVision is in active development. The current project base includes the Tauri and React scaffold, Rust Redis commands, the main application views, and local packaging scripts.
